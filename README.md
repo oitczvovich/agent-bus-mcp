@@ -60,6 +60,24 @@ npm install
 Для conductor'а (admin-роль) — `AGENT_MSG_AS=conductor`, без доп. настроек: он уже в default
 `AGENT_BUS_ADMIN_NAMES`.
 
+## Push-уведомления — через Monitor, не через MCP
+
+`bus_wait` — bounded request/response (агент сам решает, когда ждать, и ждёт максимум 300s).
+Настоящий push (событие прилетает в сессию само, без явного вызова) для Claude Code сессий уже
+закрыт существующим механизмом и MCP-слой тут не нужен и не задействован:
+
+```
+Monitor(command: "agent-msg watch --as=<your-name>", persistent: true)
+```
+
+Это тот же `agent-msg.sh`, что и обёрнутые tools, но команда `watch` — бесконечный процесс
+(по конструкции не ложится в MCP tool-call), а `Monitor` умеет его именно так и держать. Полное
+описание — `~/.claude/dev-config/rules/multi-agent.md` §7 "PUSH через Monitor".
+
+Итого роли не пересекаются: `bus_wait` — для MCP-клиентов без Monitor (или для одноразового
+ожидания внутри более длинного tool-вызова); `watch`+`Monitor` — стандартный push-канал для
+Claude Code сессий, как и раньше.
+
 ## Env vars
 
 | Var | Default | Что |
