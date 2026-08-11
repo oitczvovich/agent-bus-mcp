@@ -1,0 +1,17 @@
+{
+  "name": "agent-bus-mcp",
+  "version": "0.1.0",
+  "description": "MCP wrapper over agent-msg.sh — file-based conductor/sub-orchestrator message bus, usable from any MCP-capable CLI",
+  "type": "module",
+  "bin": {
+    "agent-bus-mcp": "src/index.js"
+  },
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^3.24.0"
+  }
+}
